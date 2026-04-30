@@ -1,0 +1,81 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Alembic (versions is tracked, but not pyc)
+migrations/versions/*.pyc
+
+# Data – raw PDF 및 처리 결과물은 레포에 포함하지 않음
+data/court_spelling/raw/*.pdf
+data/court_spelling/text/
+data/court_spelling/structured/
+data/court_spelling/rules_candidate/
+data/court_spelling/rules_reviewed/
+data/court_spelling/embeddings/
+data/court_spelling/reports/
+
+# 단, .gitkeep 파일은 유지
+!data/court_spelling/**/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+Thumbs.db
