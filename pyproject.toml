@@ -1,0 +1,94 @@
+# pyproject.toml
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "court-spelling-ingestion"
+version = "0.1.0"
+description = "법원 맞춤법 자료집 제2전정판 데이터 자산화 파이프라인"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+
+dependencies = [
+    # Web framework
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+
+    # Database
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13.0",
+    "psycopg2-binary>=2.9.9",
+    "pgvector>=0.3.0",
+
+    # Validation
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+
+    # CLI
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+
+    # PDF / OCR
+    "pymupdf>=1.24.0",
+    "pdfplumber>=0.11.0",
+    "pytesseract>=0.3.10",
+    "Pillow>=10.3.0",
+
+    # Embeddings (BGE-M3)
+    "sentence-transformers>=3.0.0",
+    "torch>=2.3.0",
+    "numpy>=1.26.0",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27.0",
+    "openpyxl>=3.1.0",
+    "pandas>=2.2.0",
+    "tqdm>=4.66.0",
+    "structlog>=24.1.0",
+    "tenacity>=8.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=5.0.0",
+    "httpx>=0.27.0",
+    "factory-boy>=3.3.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+    "types-Pillow>=10.2.0",
+]
+
+[project.scripts]
+court-spelling = "app.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/cli/*", "tests/*"]
