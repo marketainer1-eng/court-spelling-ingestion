@@ -66,8 +66,9 @@ data/court_spelling/rules_reviewed/
 data/court_spelling/embeddings/
 data/court_spelling/reports/
 
-# 단, .gitkeep 파일은 유지
+# 단, .gitkeep 및 템플릿 파일은 유지
 !data/court_spelling/**/.gitkeep
+!data/court_spelling/reports/extraction_report.md
 
 # Logs
 *.log
