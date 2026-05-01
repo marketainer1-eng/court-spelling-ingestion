@@ -1,12 +1,11 @@
 {
-  "_comment": "이 파일은 플레이스홀더입니다. court-spelling ingest add <pdf> 실행 시 자동 갱신됩니다.",
   "title": "법원 맞춤법 자료집",
   "edition": "제2전정판",
   "publisher": "법원도서관",
   "registration_number": "32-9740124-001647-01",
   "license_review_required": true,
-  "source_pdf": null,
-  "sha256": null,
-  "ingested_at": null,
-  "job_id": null
+  "source_pdf": "court_spelling_v2.pdf",
+  "sha256": "45d010990bac1fb820c6afa4ede85c428450b5e78a60850b4aae8b7ec97d74e5",
+  "ingested_at": "2026-05-01T09:00:00+00:00",
+  "job_id": "69782bbd-37ac-409d-9697-7fb331f36b05"
 }

@@ -1,7 +1,7 @@
 # PDF 텍스트 추출 리포트
 
-**생성 일시**: 2026-04-30 23:24:36 UTC
-**Job ID**: `a55dc143-ffae-40ba-af06-b9c43918530b`
+**생성 일시**: 2026-05-01 09:02:33 UTC
+**Job ID**: `3d31e62e-503a-4f57-b5e0-e0cd8f4afcb2`
 **PDF 경로**: `/home/user/webapp/tests/fixtures/sample_pdfs/sample_image_only.pdf`
 
 ---
