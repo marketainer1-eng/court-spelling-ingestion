@@ -495,6 +495,97 @@ echo "  court-spelling quality run $JOB_ID"
 
 ---
 
+## PDF 텍스트 추출
+
+### 설계 원칙
+
+| 원칙 | 내용 |
+|------|------|
+| Deterministic | LLM/추정 금지. PyMuPDF 텍스트 레이어 직독만 사용 |
+| 1:1 페이지 보존 | 빈 페이지도 메타데이터로 기록 (파일 생성은 안 함) |
+| 원문 충실 | 공백·줄바꿈 포함 원문 그대로 저장, 전처리 없음 |
+| 실패 명시 | 오류 발생 페이지는 `skipped` + `error` 필드에 메시지 기록 |
+| SHA-256 검증 | 추출 전 파일 해시와 DB 기록 해시 일치 여부 확인 |
+| 재현 가능 | 동일 입력 → 동일 출력 보장 |
+
+### 출력 파일 구조
+
+```
+data/court_spelling/text/<job_id>/
+├── page_0001.txt          # 텍스트 레이어 있는 페이지 (원문 그대로)
+├── page_0001_meta.json    # 페이지 메타데이터 (모든 페이지)
+├── page_0002_meta.json    # 빈 페이지: .txt 없음, _meta.json만 생성
+│   ...
+├── _summary.json          # 전체 추출 요약
+data/court_spelling/reports/
+└── extraction_report.md   # 마크다운 리포트 (자동 생성)
+```
+
+### 페이지 메타데이터 스키마 (`page_NNNN_meta.json`)
+
+```json
+{
+  "page_index": 0,
+  "page_number": 1,
+  "text_length": 342,
+  "char_count": 342,
+  "has_text_layer": true,
+  "extraction_method": "text_layer",
+  "block_count": 5,
+  "error": null
+}
+```
+
+`extraction_method` 값:
+- `"text_layer"` — 텍스트 블록 1개 이상 추출 성공
+- `"empty"` — 텍스트 블록 없음 (이미지 스캔 페이지 등)
+- `"skipped"` — 페이지 추출 중 오류 발생
+
+### CLI 사용법
+
+```bash
+# DB IngestJob 기준 실행 (sha256 검증 포함)
+court-spelling extract text --job-id $JOB_ID
+
+# PDF 직접 지정 (DB 없이)
+court-spelling extract text --input data/court_spelling/raw/book.pdf
+
+# OCR 보강 후보 임계치 조정 (텍스트 < 50자 페이지를 OCR 후보로 표시)
+court-spelling extract text --job-id $JOB_ID --min-chars 50
+
+# 기존 결과 덮어쓰기
+court-spelling extract text --job-id $JOB_ID --overwrite
+
+# 출력 디렉터리 지정
+court-spelling extract text --input book.pdf --output /tmp/extracted
+```
+
+### OCR 보강 후보
+
+`extraction_report.md` 에 `min_chars` 임계치 미만 페이지 목록이 자동으로 기록된다.  
+OCR 실제 보강은 다음 단계(`--ocr` 옵션)에서 진행한다.
+
+### 의존 라이브러리
+
+| 라이브러리 | 용도 | 버전 |
+|-----------|------|------|
+| PyMuPDF (fitz) | PDF 텍스트 레이어 추출 | ≥ 1.24.0 |
+
+### 테스트
+
+```bash
+# 단위 테스트 (PDFParser, 46개)
+pytest tests/unit/test_pdf_parser.py -v
+
+# 통합 테스트 (ExtractionService E2E, 37개)
+pytest tests/integration/test_extraction_pipeline.py -v
+
+# 샘플 PDF 재생성 (fixtures 초기화 시)
+python tests/fixtures/sample_pdfs/generate_samples.py
+```
+
+---
+
 ## MVP 완료 기준 체크리스트
 
 - [x] 레포 부트스트랩 완료
@@ -504,6 +595,7 @@ echo "  court-spelling quality run $JOB_ID"
 - [x] FastAPI 최소 API 엔드포인트 (GET 6개)
 - [x] README 실행 방법 명시
 - [x] pytest 단위/통합 테스트 구조
+- [x] **PDF 텍스트 추출 실제 구현** (PyMuPDF, 194 tests passing)
 
 ---
 
